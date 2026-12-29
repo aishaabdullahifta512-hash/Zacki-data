@@ -1,1 +1,121 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZACKI DATA | Data Subscription</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#17233c}
+header{background:#102b55;color:white;padding:22px 18px}
+header h1{margin:0;color:#64b5ff;font-size:27px}
+header p{margin:7px 0 0;font-size:13px}
+main{max-width:520px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 4px 16px #102b5510}
+h2{font-size:19px;margin:0 0 17px}
+label{display:block;font-weight:bold;font-size:13px;margin:15px 0 7px}
+input,select{width:100%;padding:14px;border:1px solid #d7dfeb;border-radius:9px;font-size:15px;background:white}
+.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.network{padding:13px 3px;border:2px solid #e1e7f0;border-radius:10px;text-align:center;font-weight:bold;font-size:12px;cursor:pointer}
+.network.active{border-color:#1675df;background:#edf6ff;color:#1265c3}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#1265d8;color:white;font-size:16px;font-weight:bold;margin-top:19px;cursor:pointer}
+button:active{opacity:.8}
+.note{font-size:12px;color:#66758c;line-height:1.6}
+#result{display:none;background:#eaf5ff;padding:15px;border-radius:10px;margin-top:15px;line-height:1.7}
+footer{text-align:center;padding:20px;color:#77849a;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ZACKI DATA</h1>
+<p>Fast, affordable data subscription across Nigeria.</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Choose your network</h2>
+<div class="networks">
+<div class="network active" onclick="chooseNetwork('MTN',this)">MTN</div>
+<div class="network" onclick="chooseNetwork('Airtel',this)">Airtel</div>
+<div class="network" onclick="chooseNetwork('Glo',this)">Glo</div>
+<div class="network" onclick="chooseNetwork('9mobile',this)">9mobile</div>
+</div>
+
+<label for="phone">Phone number</label>
+<input id="phone" type="tel" maxlength="11" placeholder="Enter 11-digit number">
+
+<label for="plan">Select data bundle</label>
+<select id="plan">
+<option value="">Select a data bundle</option>
+<option>500MB</option>
+<option>1GB</option>
+<option>2GB</option>
+<option>3GB</option>
+<option>5GB</option>
+<option>10GB</option>
+</select>
+
+<button onclick="previewOrder()">Continue</button>
+
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2>Why ZACKI DATA?</h2>
+<p>✓ Four major Nigerian networks</p>
+<p>✓ Easy data subscription</p>
+<p>✓ Secure customer accounts (coming soon)</p>
+<p>✓ Wallet and payment system (coming soon)</p>
+<p>✓ Transaction history (coming soon)</p>
+</div>
+
+<p class="note">
+This is the first demonstration version. No real data is purchased and no payment is collected yet. Bundle prices and delivery will be connected to a verified VTU API.
+</p>
+</main>
+
+<footer>
+© 2026 ZACKI DATA. All rights reserved.
+</footer>
+
+<script>
+let selectedNetwork = "MTN";
+
+function chooseNetwork(network, element) {
+selectedNetwork = network;
+document.querySelectorAll(".network").forEach(item => {
+item.classList.remove("active");
+});
+element.classList.add("active");
+}
+
+function previewOrder() {
+const phone = document.getElementById("phone").value.trim();
+const plan = document.getElementById("plan").value;
+const result = document.getElementById("result");
+
+if (!/^0[789][01]\d{8}$/.test(phone)) {
+alert("Please enter a valid 11-digit Nigerian phone number.");
+return;
+}
+
+if (!plan) {
+alert("Please select a data bundle.");
+return;
+}
+
+result.style.display = "block";
+result.innerHTML =
+"<strong>Order preview</strong><br>" +
+"Network: " + selectedNetwork + "<br>" +
+"Phone: " + phone + "<br>" +
+"Bundle: " + plan + "<br>" +
+"<strong>Demo only: no payment or data delivery yet.</strong>";
+}
+</script>
+
+</body>
+</html>
